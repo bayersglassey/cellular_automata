@@ -10,6 +10,23 @@ var LGRE1 = rgb(200, 200, 200);
 var WHITE = rgb(255, 255, 255);
 
 
+function get_keycode(s) {
+    // e.g.
+    // 'a' -> 65
+    // 'A' -> 65
+    // 'B' -> 66
+    // ...etc...
+    return s.toUpperCase().charCodeAt(0);
+}
+var KEYCODE_SHIFT = 16;
+var KEYCODE_CONTROL = 17;
+var KEYCODE_UP = 38;
+var KEYCODE_DOWN = 40;
+var KEYCODE_LEFT = 37;
+var KEYCODE_RIGHT = 39;
+var KEYCODE_SPACE = 32;
+
+
 var CELL_VALUE_COLOURS = [
     0,
     rgb(100, 0, 255),
@@ -34,4 +51,47 @@ window.addEventListener('load', function() {
     canvas.style.height = height * zoom;
     randomize();
     render();
+
+    var mouse_x = 0;
+    var mouse_y = 0;
+    var mouse_down = false;
+    function set_mouse(event) {
+        mouse_x = Math.floor(event.offsetX / zoom);
+        mouse_y = Math.floor(event.offsetY / zoom);
+    }
+
+    function mouse_draw() {
+        if (!mouse_down) return;
+        if (mouse_x < 0 || mouse_x >= width) return;
+        //if (mouse_y < 0 || mouse_y >= height) return;
+        var value = key_down[KEYCODE_SHIFT]? 0: 1;
+        cells[mouse_x] = value;
+        render();
+    }
+
+
+    // Maps keycodes to true/false
+    var key_down = {};
+
+
+    window.addEventListener('keydown', function(event) {
+        key_down[event.keyCode] = true;
+    });
+    window.addEventListener('keyup', function(event) {
+        key_down[event.keyCode] = false;
+    });
+    canvas.addEventListener('mousedown', function(event) {
+        if (event.button !== 0) return;
+        mouse_down = true;
+        set_mouse(event);
+        mouse_draw();
+    });
+    window.addEventListener('mouseup', function(event) {
+        if (event.button !== 0) return;
+        mouse_down = false;
+    });
+    canvas.addEventListener('mousemove', function(event) {
+        set_mouse(event);
+        mouse_draw();
+    });
 });
