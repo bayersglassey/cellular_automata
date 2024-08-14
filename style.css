@@ -1,0 +1,10 @@
+
+body {
+    background: #032;
+}
+
+#canvas {
+    display: block;
+    margin: auto;
+    border: solid 1px black;
+}
