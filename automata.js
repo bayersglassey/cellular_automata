@@ -33,11 +33,10 @@ function calculate_cell(x, y) {
 }
 
 
-function populate() {
-    for (var y = 1; y < height; y++) {
-        for (var x = 0; x < width; x++) {
-            var value = calculate_cell(x, y);
-            cells[y * width + x] = value;
-        }
+function populate(y) {
+    if (y === 0) return;
+    for (var x = 0; x < width; x++) {
+        var value = calculate_cell(x, y);
+        cells[y * width + x] = value;
     }
 }

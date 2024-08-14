@@ -34,12 +34,26 @@ var CELL_VALUE_COLOURS = [
 
 
 function render() {
-    populate();
     var ctx = canvas.getContext('2d');
     var image_data = new ImageData(width, height);
     var pixels = new Uint32Array(image_data.data.buffer);
     for (var i = 0; i < size; i++) pixels[i] = CELL_VALUE_COLOURS[cells[i]];
     ctx.putImageData(image_data, 0, 0);
+}
+
+
+var scanline = 0;
+var scanline_height = 20;
+var step_delay = 30;
+var timeout_handle = null;
+function step() {
+    for (var y = scanline; y < height; y += scanline_height) {
+        populate(y);
+    }
+    scanline = (scanline + 1) % scanline_height;
+
+    render();
+    timeout_handle = setTimeout(step, step_delay);
 }
 
 
@@ -94,4 +108,6 @@ window.addEventListener('load', function() {
         set_mouse(event);
         mouse_draw();
     });
+
+    step();
 });
