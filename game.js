@@ -42,16 +42,15 @@ function render() {
 }
 
 
-var scanline = 0;
-var scanline_height = 20;
+var instant = false;
 var step_delay = 30;
 var timeout_handle = null;
 function step() {
-    for (var y = scanline; y < height; y += scanline_height) {
-        populate(y);
+    if (instant) {
+        for (var y = 1; y < height; y++) populate(y);
+    } else {
+        for (var y = height - 1; y >= 1; y--) populate(y);
     }
-    scanline = (scanline + 1) % scanline_height;
-
     render();
     timeout_handle = setTimeout(step, step_delay);
 }
