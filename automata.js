@@ -24,8 +24,7 @@ function apply_rule(rule_no, c0, c1, c2) {
 
 
 function calculate_cell(x, y) {
-    if (y <= 0) return 0;
-    var i = (y - 1) * width;
+    var i = (y - 1 + height) % height * width;
     var c0 = cells[i + (x - 1 + width) % width];
     var c1 = cells[i + x];
     var c2 = cells[i + (x + 1) % width];
@@ -33,10 +32,21 @@ function calculate_cell(x, y) {
 }
 
 
+var apply_randomly = 0;
+var ywrap = false;
 function populate(y) {
-    if (y === 0) return;
-    for (var x = 0; x < width; x++) {
-        var value = calculate_cell(x, y);
-        cells[y * width + x] = value;
+    if (y === 0 && !ywrap) return;
+    if (apply_randomly) {
+        var n = width * apply_randomly;
+        for (var i = 0; i < n; i++) {
+            var x = Math.floor(Math.random() * width);
+            var value = calculate_cell(x, y);
+            cells[y * width + x] = value;
+        }
+    } else {
+        for (var x = 0; x < width; x++) {
+            var value = calculate_cell(x, y);
+            cells[y * width + x] = value;
+        }
     }
 }

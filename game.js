@@ -47,13 +47,39 @@ var step_delay = 30;
 var timeout_handle = null;
 function step() {
     if (instant) {
-        for (var y = 1; y < height; y++) populate(y);
+        for (var y = 0; y < height; y++) populate(y);
     } else {
-        for (var y = height - 1; y >= 1; y--) populate(y);
+        for (var y = height - 1; y >= 0; y--) populate(y);
     }
     render();
     timeout_handle = setTimeout(step, step_delay);
 }
+
+
+var mouse_x = 0;
+var mouse_y = 0;
+var mouse_down = false;
+function set_mouse(event) {
+    mouse_x = Math.floor(event.offsetX / zoom);
+    mouse_y = Math.floor(event.offsetY / zoom);
+}
+
+
+var draw_at_top = true;
+function mouse_draw() {
+    if (!mouse_down) return;
+    var x = mouse_x;
+    var y = draw_at_top? 0: mouse_y;
+    if (mouse_x < 0 || mouse_x >= width) return;
+    if (mouse_y < 0 || mouse_y >= height) return;
+    var value = key_down[KEYCODE_SHIFT]? 0: 1;
+    cells[y * width + x] = value;
+    render();
+}
+
+
+// Maps keycodes to true/false
+var key_down = {};
 
 
 window.addEventListener('load', function() {
@@ -64,28 +90,6 @@ window.addEventListener('load', function() {
     canvas.style.height = height * zoom;
     randomize();
     render();
-
-    var mouse_x = 0;
-    var mouse_y = 0;
-    var mouse_down = false;
-    function set_mouse(event) {
-        mouse_x = Math.floor(event.offsetX / zoom);
-        mouse_y = Math.floor(event.offsetY / zoom);
-    }
-
-    function mouse_draw() {
-        if (!mouse_down) return;
-        if (mouse_x < 0 || mouse_x >= width) return;
-        //if (mouse_y < 0 || mouse_y >= height) return;
-        var value = key_down[KEYCODE_SHIFT]? 0: 1;
-        cells[mouse_x] = value;
-        render();
-    }
-
-
-    // Maps keycodes to true/false
-    var key_down = {};
-
 
     window.addEventListener('keydown', function(event) {
         key_down[event.keyCode] = true;
