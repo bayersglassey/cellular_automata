@@ -89,9 +89,11 @@ window.addEventListener('load', function() {
 
     window.addEventListener('keydown', function(event) {
         key_down[event.keyCode] = true;
+        mouse_draw();
     });
     window.addEventListener('keyup', function(event) {
         key_down[event.keyCode] = false;
+        mouse_draw();
     });
     canvas.addEventListener('mousedown', function(event) {
         if (event.button !== 0) return;

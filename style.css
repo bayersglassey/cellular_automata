@@ -7,4 +7,5 @@ body {
     display: block;
     margin: auto;
     border: solid 1px black;
+    image-rendering: pixelated;
 }

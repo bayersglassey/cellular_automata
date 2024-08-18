@@ -1,0 +1,15 @@
+
+* "Agar" or "ether"
+    * When space defaults to a regular pattern instead
+
+* Different "brushes"
+    * E.g. solid, dotted, etc; different widths; etc
+    * Arbitrary patterns, i.e. "0011010" or "1-01-10-1" (where "-" means "no change")
+        * Flip bits "x", no change bits "-", hardcoded bits "0" and "1"
+        * Alignment: e.g. a pattern "011" with alignment 3, so it can only appear
+          at x when x % 3 == 0
+        * Similar to holding shift, we want an easy way to paint the inverse of the
+          pattern, or flip bits wherever the pattern is "1", etc
+    * Use different brushes to study "random" ECA like rule 30
+        * Perhaps it's not random... perhaps it's actually Turing-complete O_o
+
