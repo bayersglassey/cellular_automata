@@ -1,4 +1,8 @@
 
+* "Static" cells
+    * Remain on/off forever
+    * Can be drawn
+
 * "Agar" or "ether"
     * When space defaults to a regular pattern instead
 
@@ -13,3 +17,17 @@
     * Use different brushes to study "random" ECA like rule 30
         * Perhaps it's not random... perhaps it's actually Turing-complete O_o
 
+* "Filters" (?), i.e. rendering things as the difference between them and an
+  agar/ether (or the 2d pattern we know to result from such an agar/ether)
+    * See "Domains, Filters, and Particles" in:
+      https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/5d/2f/5d2f74f1-6a70-45f8-858b-d1a214b88c22/95-10-095.pdf
+
+* Make this feckin' thing:
+  https://www.wolframscience.com/nks/p70--more-cellular-automata/
+
+* Game of Life on... a cube?..
+    * Remember that idea of gluing together polygons with grids on them,
+      like building a graph of their connected edges, and then showing them
+      all flat, but moving them around as you travel over them, just showing
+      the neighbours of the one you're on...
+      Now imagine that with GoL.
